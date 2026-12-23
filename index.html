@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сукно — бильярд</title>
+<meta name="claude:search" content="Бильярд в браузере, правила восьмёрки: шары катятся и скользят по сукну, работают накат, оттяжка и боковое вращение. Три соперника, игра вдвоём на одном экране, четыре цвета сукна, прицел с линией удара.">
+<meta name="description" content="Восьмёрка с настоящей физикой и объёмными шарами: три соперника или вдвоём на одном телефоне.">
+<meta property="og:title" content="Сукно — бильярд">
+<meta property="og:description" content="Восьмёрка с настоящей физикой и объёмными шарами: три соперника или вдвоём на одном телефоне.">
+<meta name="theme-color" content="#0a7f55">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@800&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="view">
+<canvas aria-label="Бильярдный стол: ведите пальцем, чтобы целиться"></canvas>
+<header class="hud"><span class="sp"></span><button type="button" class="ib" id="sound"></button><button type="button" class="ib" id="pause"></button></header>
+<div class="who"><div class="pl"><b></b><div class="set"></div></div><div class="pl"><b></b><div class="set"></div></div></div>
+<p class="say" aria-live="polite"></p>
+<div class="power" role="slider" aria-label="Сила удара: потяните вниз и отпустите" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><span>Сила</span></div>
+<button type="button" class="spin" aria-label="Куда бить по битку"></button>
+<section class="cover" hidden></section>
+</main>
+<dialog id="spin" aria-label="Точка удара"><div class="dh"><h2>Точка удара</h2><button type="button" class="ib x" data-close aria-label="Закрыть"></button></div><div class="big"><i></i></div><p>Выше: биток идёт следом. Ниже: возвращается.</p><button type="button" class="btn" id="centre">В центр</button></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

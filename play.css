@@ -1,0 +1,19 @@
+/* Общий вид игр: поле на весь экран, строка сверху, экраны поверх. Цвета и характер задаёт app.css */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.view{position:fixed;inset:0;overflow:hidden}
+.view>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;z-index:2;inset:0 0 auto;display:flex;align-items:center;gap:6px;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));pointer-events:none}
+.hud button{pointer-events:auto}.hud .sp{flex:1}
+.hud .ib{background:var(--plate);color:var(--plate-ink)}
+.num{font-variant-numeric:tabular-nums}
+.cover{position:absolute;z-index:5;inset:0;display:grid;place-items:center;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));background:var(--veil);opacity:0;transition:opacity .25s}
+.cover.on{opacity:1}
+.cover .box{width:min(420px,100%);display:grid;gap:14px;text-align:center;transform:translateY(18px) scale(.97);transition:transform .45s cubic-bezier(.2,1.3,.4,1)}.cover.on .box{transform:none}
+.cover h2{font:var(--title);line-height:1.02;text-wrap:balance}
+.cover p{text-wrap:balance}
+.acts{display:grid;gap:10px;margin-top:6px}
+.acts .btn{min-height:54px;font-size:17px;white-space:normal}
+.pad{position:absolute;z-index:3;touch-action:none;display:grid;place-items:center;border:0;padding:0;background:var(--plate);color:var(--plate-ink);transition:transform .08s,background .1s}.pad.down{transform:scale(.92);background:var(--main);color:var(--main-ink)}
+@media(hover:hover) and (pointer:fine){.touch{display:none!important}}
+@media(max-height:480px){.cover .box{gap:8px}.cover h2{font-size:32px!important}.acts{grid-auto-flow:column;grid-auto-columns:1fr}}
